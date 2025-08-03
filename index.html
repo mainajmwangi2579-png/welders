@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Joseph Mwangi">
+    <title>NYIENTE STEELS</title>
+    <link rel="icon" href="pauldoor2 J.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="slide.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+      .dropbtn {
+    background-color: #e4f3ed;
+    color: rgb(22, 21, 21);
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    z-index: 100;
+      font-weight: bold;
+  }
+  
+  /* The container <div> - needed to position the dropdown content */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  /* Dropdown Content (Hidden by Default) */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  /* Links inside the dropdown */
+  .dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  
+  /* Change color of dropdown links on hover */
+  .dropdown-content a:hover {background-color: #ddd;}
+  
+  /* Show the dropdown menu on hover */
+  .dropdown:hover .dropdown-content {display: block;}
+  
+  /* Change the background color of the dropdown button when the dropdown content is shown */
+  .dropdown:hover .dropbtn {background-color: #3e8e41;}
+      html {
+  scroll-behavior: smooth;
+}
+html, body {
+    height: 100%;
+    font-family: roboto, Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    background:whitesmoke;
+  }
+  body {
+    display: flexbox;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  .hero-image {
+    /* Use "linear-gradient" to add a darken background effect to the image (photographer.jpg). This will make the text easier to read */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("trinity\ white1.jpg");
+  
+    height: 50%;
+  
+    /* Position and center the image to scale nicely on all screens */
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+  }
+  
+  /* Place text in the middle of the image */
+  .hero-text {
+    text-align: center;
+    position: relative;
+    color: rgb(218, 191, 191);
+    padding-top: 100px;
+  }
+  #title {
+    font-size: 3rem;
+  }
+  #slogan {
+    color: floralwhite;
+  }
+h3 {
+    color: rgb(76, 109, 98);
+}
+#h2{
+color: slategray;
+}
+#product{
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(500px,1fr));
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+  
+}
+#product>div {
+  background: #fafafa;
+  border-radius: 14px;
+  box-shadow: 0 7px 30px rgba(40,62,81,0.12);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select:none;
+  min-width: inherit;
+  max-height: fit-content;
+}
+#product>div:hover, .product:focus {
+    transform: translateY(-10px);
+    cursor: pointer;
+    filter: brightness(1.1);
+    box-shadow: 0 18px 44px rgba(69, 103, 144, 0.3);
+    }
+.product img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+    }
+.product {
+  display: grid;
+  grid-template-columns: none;
+  grid-gap: 20px;
+  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  column-gap: 100px;
+  gap: 1rem;
+}
+.card-label {
+  font-weight: 700;
+  font-size: 2rem;
+  padding: 0.8rem 0.7rem 1rem;
+  text-align: center;
+  color: #283e51;
+  user-select:none;
+}
+    p{
+    color: #232323;
+    font-family: "Open Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    font-style: normal;
+    padding: 10px;
+    word-wrap: break-word;
+    }
+    footer {
+        font-size: 0.9rem;
+        color: #666;
+        text-align: center;
+        background: #f1f1f1;
+        padding: 1.5rem 1rem;
+        flex-shrink: 0;
+        user-select:none;
+      }
+    #services {
+        background-color: rgb(239, 245, 245);
+        display: flex;
+        margin: auto;
+    }
+    #contact {
+        padding-left: 25px;
+    }
+   
+       button.order-btn {
+        width: 100%;
+        max-width: none;
+      }
+      button.order-btn {
+        max-width: 180px;
+        margin-top: 2rem;
+        user-select:none;
+      }.modal-overlay, .modal-order-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 1rem;
+      }
+      .modal-overlay.active, .modal-order-overlay.active {
+        display: flex;
+      }
+      .modal-content, .modal-order-content {
+        background: white;
+        max-width: 500px;
+        width: 100%;
+        max-height: 95vh;
+        border-radius: 16px;
+        box-shadow: 0 15px 30px rgba(40,62,81,0.4);
+        overflow-y: auto;
+        padding-bottom: 2rem;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-img {
+        max-height: 300px;
+        width: 100%;
+        object-fit: cover;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+      }
+      .modal-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #283e51;
+        padding: 1rem 1.2rem 0.4rem;
+      }
+      .modal-desc {
+        font-size: 1.1rem;
+        padding: 0 1.2rem 1.5rem;
+        color: #444;
+        line-height: 1.4;
+      }
+      .modal-close-btn {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        background: #283e51;
+        border: none;
+        color: white;
+        font-weight: 700;
+        font-size: 1.5rem;
+        line-height: 1;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        user-select:none;
+      }
+      .modal-close-btn:hover,
+      .modal-close-btn:focus {
+        background: #6a0dad;
+        outline: none;
+      }
+      /* Order modal form styles */
+      .modal-order-content form {
+        padding: 1rem 2rem 1rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .modal-order-content label {
+        font-weight: 600;
+        color: #283e51;
+        user-select:none;
+      }
+      .modal-order-content input[type=text],
+      .modal-order-content input[type=tel],
+      .modal-order-content textarea,
+      .modal-order-content select {
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        border: 1.8px solid #485563;
+        font-size: 1rem;
+        resize: vertical;
+        transition: border-color 0.3s ease;
+        font-family: inherit;
+      }
+      .modal-order-content input[type=text]:focus,
+      .modal-order-content input[type=tel]:focus,
+      .modal-order-content textarea:focus,
+      .modal-order-content select:focus {
+        outline: none;
+        border-color: #6a0dad;
+      }
+      .modal-order-content textarea {
+        min-height: 80px;
+      }
+      .modal-order-content button.submit-order-btn {
+        margin-top: 1rem;
+        background: #6a0dad;
+        color: white;
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        padding: 0.9rem 1.7rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+        user-select:none;
+        transition: background-color 0.3s ease;
+      }
+      .modal-order-content button.submit-order-btn:hover,
+      .modal-order-content button.submit-order-btn:focus {
+        background-color: #7a3109;
+        outline: none;
+      }
+      #open-order-btn {
+        margin-top: 1rem;
+        background: #6a0dad;
+        color: rgb(12, 9, 9);
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        padding: 0.5rem 1.7rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+        user-select:none;
+        transition: background-color 0.3s ease;
+        background-color: rgb(210, 208, 239);
+      }.sidebar {
+        height: 100%;
+        width: 160px;
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        background-color: #111;
+        overflow-x: hidden;
+        padding-top: 16px;
+      }
+      
+      /* Style sidebar links */
+      .sidebar a {
+        padding: 6px 8px 6px 16px;
+        text-decoration: none;
+        font-size: 20px;
+        color: #818181;
+        display: block;
+      }
+      
+      /* Style links on mouse-over */
+      .sidebar a:hover {
+        color: #f1f1f1;
+      }
+      
+      /* Style the main content */
+      .main {
+        margin-left: 160px; /* Same as the width of the sidenav */
+        padding: 0px 10px;
+      }
+      
+      /* Add media queries for small screens (when the height of the screen is less than 450px, add a smaller padding and font-size) */
+      @media screen and (max-height: 450px) {
+        .sidebar {padding-top: 15px;}
+        .sidebar a {font-size: 18px;}
+      }
+      
+      * {box-sizing:border-box}
+
+/* Slideshow container */
+.mySlides4 {
+  max-width: 900px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+    </style>
+</head>
+<body>
+  <div class="hero-image">
+    <div class="hero-text">
+      <h1 id="title">YOUNGSOON STEELS</h1>
+      <h2 id="slogan">Your Trusted Welding & Fabrication Expert in Kenya</h2>
+      
+    </div>
+  </div>
+    <div class="dropdown">
+      <button class="dropbtn"> MENU</button>
+      <div class="dropdown-content">
+          <a class="active" href="#"><i class="fa fa-fw fa-home"></i> Home</a>
+  <a href="#product"><i class="fa fa-fw fa-search"></i> Products</a>
+  <a href="#services"><i class="fa fa-fw fa-envelope"></i>Services</a>
+  <a href="#about"><i class="fa fa-fw fa-envelope"></i>About Us</a>
+  <a href="#contact"><i class="fa fa-fw fa-user"></i> Contact</a>
+    </div>
+    </div>
+    <button id="open-order-btn" class="order-btn" type="button" aria-haspopup="dialog" aria-controls="order-modal">Order Now</button>
+    <p>
+        Welcome to YOUNGSOONER, a leading provider of high-quality welding and metal fabrication services specializing in custom home products including doors, windows, metal tables, car sheds, and canopies. This brochure offers a comprehensive overview of our company’s expertise, service offerings, advanced manufacturing processes, and the exceptional value we bring to every project. Whether you are seeking durable metal solutions for residential or commercial applications, YOUNGSOONER is committed to delivering tailored craftsmanship and reliable service from concept to completion.
+    </p>
+    <h2>OUR PRODUCTS</h2>
+       <section class="product" id="product">
+        <div>
+          <div class="card-label">Doors & Grills</div>
+          <p>Made in a unique design in elegant style and strength.</p>
+          <img src="collofront1.jpg" alt="door">
+      </div>
+      <div>
+          <div class="card-label">Shades and Canopies</div>
+          <p>Fabricated to withstand the element giving protection from sun.</p>
+          <img src="canopy5.jpg" alt="canopy">
+      </div>
+      <div>
+        <div class="card-label">Chairs & Seats</div>
+        <p>Custom-designed chairs and seats tailored to your specifications.</p>
+        <img src="wape seat2.jpg" alt="seats">
+       </div>
+      <div>
+          <div class="card-label">Sliding & Swing Gates</div>
+          <p>Professionally and skillfully made to provide security and executive look to your premise.</p>
+          <img src="swing gate1.jpg" alt="swing gate">
+      </div>
+      <div>
+          <div class="card-label">Sliding & Casement Windows</div>
+          <img src="collo kitchen2.jpg" alt="sliding">
+      </div>
+          <div>
+              <div class="card-label">Tables</div>
+              <p>Sturdy and stylish tables for both residential and commercial use.</p>
+              <img src="Dr1.jpg">
+          </div>
+      <div>
+          <div class="card-label">Custom Designs</div>
+          <img id="tab" src="rabbit ndung'u.jpg" alt="office table">
+      </div>
+    </section>
+    <!-- Slideshow container -->
+<div class="mySlides4">
+  <!-- Full-width images with number and caption text -->
+  <div class="mySlides fade">
+    <div class="numbertext">1 / 3</div>
+    <img src="collo kitchen J1.jpg" style="width:100%">
+    <div class="text">Caption Text</div>
+  </div>
+
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collo kitchen2.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collo T1.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+
+  <div class="mySlides fade">
+    <div class="numbertext">3 / 3</div>
+    <img src="collofront1.jpg" style="width:100%">
+    <div class="text">Caption Three</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collofront2.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collositting J1.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collositting J2.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 3</div>
+    <img src="collositting J3.jpg" style="width:100%">
+    <div class="text">Caption Two</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">1 / 6</div>
+    <img src="canopyfinal front.jpg" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">2 / 6</div>
+    <img src="canopy side.jpg" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div> 
+   <div class="mySlides fade">
+    <div class="numbertext">3 / 6</div>
+    <img src="canopy5.jpg" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">4 / 6</div>
+    <img src="canopyfinal.jpg" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">5 / 6</div>
+    <img src="canopyset.gif" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div>
+  <div class="mySlides fade">
+    <div class="numbertext">6 / 6</div>
+    <img src="canopyfinal front.jpg" style="width:100%">
+    <div class="text">Canopy/Car shed</div>
+  </div>
+  <!-- Next and previous buttons -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094; Prev</a>
+  <a class="next" onclick="plusSlides(1)"> Next &#10095;</a>
+</div>
+<br>
+
+<!-- The dots/circles -->
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+    <section >
+        <h2>Why Choose YOUNGSOON STEELS</h2>
+      <div id="services">
+          <div>
+              <h3>Tailored Solutions</h3>
+              <p>We customize every metal product to meet specific client needs, blending functionality with visual appeal.</p>
+          </div>
+              <div>
+          <h3>Experienced Team</h3>
+          <p>Our certified welders and fabricators bring expert craftsmanship honed through years of diverse projects.</p>
+              </div>
+              <div>
+                <h3>Quality Assurance</h3>
+                <p>Strict quality control ensures all products are robust, durable, and finished to the highest standards.</p>
+              </div>
+              <div>
+                <h3>Advanced Technology</h3>
+                <p>State-of-the-art equipment and software enhance precision and efficiency from design through fabrication.</p>
+              </div>
+              <div>
+                <h3>Customer-Centric Approach</h3>
+                <p>We prioritize clear communication, on-time delivery, and after-sales support to ensure client satisfaction.</p>
+              </div>
+      
+      </div>
+    </section>
+<section id="about">
+  <div>
+    <h2>About Us</h2>
+    <p>Founded in 2020, YOUNGSOON STEELS has built a strong reputation for excellence in welding and fabrication services. We specialize in creating tailored metal products that perfectly align with our clients’ needs, combining traditional craftsmanship with innovative techniques. Our experienced team consists of certified welders, skilled fabricators, and design professionals who collaborate closely with clients to ensure precision and satisfaction.<br>
+      Over nearly half a decade, we have expanded our capabilities to serve a diverse range of applications, from residential home enhancements to commercial structural elements. Our commitment to quality, durability and aesthetic appeal drives each project, supported by stringent quality control standards and a customer-centric approach. At YOUNGSOON STEELS, we pride ourselves on being responsive, adaptable and detail-oriented, making us a trusted partner for metal fabrication needs.<br>
+      We adhere strictly to industry safety standards and continuously invest in training and technology to stay at the forefront of fabrication advancements. Our company culture emphasizes integrity, reliability, and continuous improvement ensuring that clients receive not only superior products but also exceptional service throughout their engagement with us.
+      </p>
+  </div>
+  <div>
+    <h2>Our Fabrication Services</h2>
+      <p>At YOUNGSOONER, we follow a comprehensive, step-by-step fabrication process that guarantees product excellence and client satisfaction. We begin with a thorough consultation to understand your exact requirements and preferences, followed by precise site measurements and feasibility studies. Our design team then develops detailed CAD drawings tailored to architectural and functional specifications.<br>
+        Next, our skilled fabricators translate designs into reality using industry-best welding and metalworking techniques, applying quality materials chosen for strength and durability. Each piece undergoes rigorous inspection during and after fabrication to maintain strict quality standards.
+        <br>Surface treatments such as powder coating, galvanization, or painting are applied to enhance resistance to corrosion, UV damage, and wear. Finally, our experienced installation crew ensures flawless on-site fitting, adhering to safety protocols and completing projects on schedule. Continuous communication throughout this process ensures transparency and allows for timely adjustments to meet client expectations fully.
+        </p>
+  </div>
+  <div>
+    <h2></h2>
+    <p>YOUNGSOONER’s fabrication facility is equipped with cutting-edge machinery that enables precision, efficiency and versatility in metalworking. Our equipment portfolio includes CNC plasma cutting machines, robotic welding stations, hydraulic press brakes, and automated bending tools. These enable us to work with a variety of metals such as stainless steel, mild steel, aluminum and galvanized steel in different thicknesses and sizes.<br>
+      Our technology supports complex custom shapes and intricate designs while maintaining fast turnaround times without compromising quality. The integration of advanced CAD/CAM software streamlines design-to-production workflows allowing for real-time adjustments and optimization.<br>
+      Moreover, we invest continuously in upgrading our technical capabilities and training our team to handle the latest fabrication technologies safely and effectively. This combination of expert personnel and modern equipment ensures we deliver metal products that meet exacting standards and remain durable under all weather conditions
+      </p>
+  </div>
+</section>
+
+<h2> Reach Us On:</h2>
+<div id="contact">
+    <dl>
+        <dt>Whatsapp</dt>
+        <dd>0742754051</dd>
+        <dd>0771570961</dd>
+        <dt>Instagram:</dt>
+        <dd>  @Nyientebuoi_Kenya</dd>
+        <dt>Facebook:</dt>
+        <dd>  Youngsoon Investors Ke</dd>
+        <dt>TikTok</dt>
+        <dd>@youngsoonsteels</dd>
+        <dd>@Nyienteboi</dd>
+    </dl>
+     <address>Kimata Road,
+        Maili Sita,<br>Bahati,Nakuru City,<br>
+        Kenya
+    </address>
+</div>
+<div id="order-modal" class="modal-order-overlay" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-describedby="order-modal-desc" tabindex="-1">
+    <div class="modal-order-content">
+        <button class="modal-close-btn" id="order-modal-close" aria-label="Close order form">&times;</button>
+      <h2 id="order-modal-title">Place Your Order</h2>
+      <p id="order-modal-desc">Please fill the form below to submit your order inquiry. We will get back to you promptly.</p>
+      <form action="action_page.php" method="post" aria-label="Order form" id="order-form">
+        <label for="oname">Full Name</label>
+        <input type="text" id="oname" name="oname" placeholder="Your full name" required />
+
+        <label for="ophone">Phone Number</label>
+        <input type="tel" id="ophone" name="ophone" placeholder="+254 xxxxxxxxx" required />
+
+        <label for="oproduct">Product Interested In</label>
+        <select id="oproduct" name="oproduct" required>
+          <option value="" disabled selected>Select a product</option>
+          <option>Sliding Doors</option>
+          <option>Hinged Doors</option>
+          <option>Casement Windows</option>
+          <option>Outdoor & Indoor Seats</option>
+          <option>Tables</option>
+          <option>Car Sheds</option>
+          <option>Water Towers</option>
+          <option>Canopies</option>
+          <option>Sliding Gates</option>
+          <option>Swing Gates</option>
+          <option>Grills & Burglars</option>
+          <option>Custom Home Structures</option>
+        </select>
+
+        <label for="omessage">Additional Details</label>
+        <textarea id="omessage" name="omessage" placeholder="Any special requirements or questions?" ></textarea>
+
+        <button type="submit" class="submit-order-btn">Submit Order</button>
+      </form>
+    </div>
+  </div>
+  
+    <footer>
+        <h3>&copy;2025 YOUNGSOON STEELS Build strong. Build to impress.</h3>
+        <h3>Contact: 0742754051 or 0771570961</h3>
+    </footer>
+    <script>
+         const orderModal = document.getElementById('order-modal');
+    const openOrderBtn = document.getElementById('open-order-btn');
+    const orderModalClose = document.getElementById('order-modal-close');
+
+    openOrderBtn.addEventListener('click', () => {
+      orderModal.classList.add('active');
+      orderModalClose.focus();
+    });
+
+    orderModalClose.addEventListener('click', () => {
+      closeOrderModal();
+    });
+
+    orderModal.addEventListener('click', e => {
+      if (e.target === orderModal) {
+        closeOrderModal();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && orderModal.classList.contains('active')) {
+        closeOrderModal();
+      }
+    });
+
+    function closeOrderModal() {
+      orderModal.classList.remove('active');
+      openOrderBtn.focus();
+    }
+    let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+let slideindex = 0;
+showSlides();
+
+function showSlides() {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}
+  slides[slideIndex-1].style.display = "block";
+  setTimeout(showSlides, 10000); // Change image every 5 seconds
+}
+    </script>
+    
+
+</body>
+</html>

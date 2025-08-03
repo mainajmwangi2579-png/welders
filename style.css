@@ -1,0 +1,303 @@
+html {
+  scroll-behavior: smooth;
+}
+html, body {
+    height: 100%;
+    font-family: roboto, Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    background:whitesmoke;
+  }
+  body {
+    display: flexbox;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  .hero-image {
+    /* Use "linear-gradient" to add a darken background effect to the image (photographer.jpg). This will make the text easier to read */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("trinity\ white1.jpg");
+  
+    height: 50%;
+  
+    /* Position and center the image to scale nicely on all screens */
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+  }
+  
+  /* Place text in the middle of the image */
+  .hero-text {
+    text-align: center;
+    position: relative;
+    color: rgb(218, 191, 191);
+    padding-top: 100px;
+  }
+  #title {
+    font-size: 3rem;
+  }
+  #slogan {
+    color: floralwhite;
+  }
+h3 {
+    color: rgb(76, 109, 98);
+}
+#h2{
+color: slategray;
+}
+#product{
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(500px,1fr));
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+  
+}
+#product>div {
+  background: #fafafa;
+  border-radius: 14px;
+  box-shadow: 0 7px 30px rgba(40,62,81,0.12);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select:none;
+  min-width: inherit;
+  max-height: fit-content;
+}
+#product>div:hover, .product:focus {
+    transform: translateY(-10px);
+    cursor: pointer;
+    filter: brightness(1.1);
+    box-shadow: 0 18px 44px rgba(69, 103, 144, 0.3);
+    }
+.product img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+    }
+.product {
+  display: grid;
+  grid-template-columns: none;
+  grid-gap: 20px;
+  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  column-gap: 100px;
+  gap: 1rem;
+}
+.card-label {
+  font-weight: 700;
+  font-size: 2rem;
+  padding: 0.8rem 0.7rem 1rem;
+  text-align: center;
+  color: #283e51;
+  user-select:none;
+}
+    p{
+    color: #232323;
+    font-family: "Open Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    font-style: normal;
+    padding: 10px;
+    word-wrap: break-word;
+    }
+    footer {
+        font-size: 0.9rem;
+        color: #666;
+        text-align: center;
+        background: #f1f1f1;
+        padding: 1.5rem 1rem;
+        flex-shrink: 0;
+        user-select:none;
+      }
+    #services {
+        background-color: rgb(239, 245, 245);
+        display: flex;
+        margin: auto;
+    }
+    #contact {
+        padding-left: 25px;
+    }
+   
+       button.order-btn {
+        width: 100%;
+        max-width: none;
+      }
+      button.order-btn {
+        max-width: 180px;
+        margin-top: 2rem;
+        user-select:none;
+      }.modal-overlay, .modal-order-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 1rem;
+      }
+      .modal-overlay.active, .modal-order-overlay.active {
+        display: flex;
+      }
+      .modal-content, .modal-order-content {
+        background: white;
+        max-width: 500px;
+        width: 100%;
+        max-height: 95vh;
+        border-radius: 16px;
+        box-shadow: 0 15px 30px rgba(40,62,81,0.4);
+        overflow-y: auto;
+        padding-bottom: 2rem;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-img {
+        max-height: 300px;
+        width: 100%;
+        object-fit: cover;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+      }
+      .modal-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #283e51;
+        padding: 1rem 1.2rem 0.4rem;
+      }
+      .modal-desc {
+        font-size: 1.1rem;
+        padding: 0 1.2rem 1.5rem;
+        color: #444;
+        line-height: 1.4;
+      }
+      .modal-close-btn {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        background: #283e51;
+        border: none;
+        color: white;
+        font-weight: 700;
+        font-size: 1.5rem;
+        line-height: 1;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        user-select:none;
+      }
+      .modal-close-btn:hover,
+      .modal-close-btn:focus {
+        background: #6a0dad;
+        outline: none;
+      }
+      /* Order modal form styles */
+      .modal-order-content form {
+        padding: 1rem 2rem 1rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .modal-order-content label {
+        font-weight: 600;
+        color: #283e51;
+        user-select:none;
+      }
+      .modal-order-content input[type=text],
+      .modal-order-content input[type=tel],
+      .modal-order-content textarea,
+      .modal-order-content select {
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        border: 1.8px solid #485563;
+        font-size: 1rem;
+        resize: vertical;
+        transition: border-color 0.3s ease;
+        font-family: inherit;
+      }
+      .modal-order-content input[type=text]:focus,
+      .modal-order-content input[type=tel]:focus,
+      .modal-order-content textarea:focus,
+      .modal-order-content select:focus {
+        outline: none;
+        border-color: #6a0dad;
+      }
+      .modal-order-content textarea {
+        min-height: 80px;
+      }
+      .modal-order-content button.submit-order-btn {
+        margin-top: 1rem;
+        background: #6a0dad;
+        color: white;
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        padding: 0.9rem 1.7rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+        user-select:none;
+        transition: background-color 0.3s ease;
+      }
+      .modal-order-content button.submit-order-btn:hover,
+      .modal-order-content button.submit-order-btn:focus {
+        background-color: #7a3109;
+        outline: none;
+      }
+      #open-order-btn {
+        margin-top: 1rem;
+        background: #6a0dad;
+        color: rgb(12, 9, 9);
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        padding: 0.5rem 1.7rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+        user-select:none;
+        transition: background-color 0.3s ease;
+        background-color: rgb(210, 208, 239);
+      }.sidebar {
+        height: 100%;
+        width: 160px;
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        background-color: #111;
+        overflow-x: hidden;
+        padding-top: 16px;
+      }
+      
+      /* Style sidebar links */
+      .sidebar a {
+        padding: 6px 8px 6px 16px;
+        text-decoration: none;
+        font-size: 20px;
+        color: #818181;
+        display: block;
+      }
+      
+      /* Style links on mouse-over */
+      .sidebar a:hover {
+        color: #f1f1f1;
+      }
+      
+      /* Style the main content */
+      .main {
+        margin-left: 160px; /* Same as the width of the sidenav */
+        padding: 0px 10px;
+      }
+      
+      /* Add media queries for small screens (when the height of the screen is less than 450px, add a smaller padding and font-size) */
+      @media screen and (max-height: 450px) {
+        .sidebar {padding-top: 15px;}
+        .sidebar a {font-size: 18px;}
+      }
+      
